@@ -1,0 +1,103 @@
+// class Solution {
+//     public double findMedianSortedArrays(int[] nums1, int[] nums2) {
+//         int m=nums1.length;
+//         int n=nums2.length;
+//         int ans[]=new int[m+n];
+//         int i=0;
+//         int j=0;
+//         while(i<nums1.length&&j<nums2.length){
+//             if(nums1[i]<=nums2[j]){
+//                 ans[i]=nums1[i];
+//                 i++;
+//             }else
+//             ans[j]=nums2[j];
+//             j++;
+//         }
+//         if(i==nums1.length+1&&j!=nums2.length-1){
+//             ans[j++]=nums2[j];
+//         }else if(j==nums2.length&&i!=nums1.length){
+//             ans[i]=nums1[i];
+//             i++;
+//         }
+//         double med=0.0;
+//         int l=0;
+//         int r=ans.length-1;
+//         if(ans.length%2==0){
+//             int mid=l+(r-l)/2;
+//             med=(ans[mid]+ans[mid+1])/2;
+//         }else{
+//             med=ans[ans.length/2]/2;
+//         }
+//         return med;
+//     }
+// // }
+// class Solution {
+//     public double findMedianSortedArrays(int[] nums1, int[] nums2) {
+//         int m = nums1.length;
+//         int n = nums2.length;
+//         int[] ans = new int[m + n];
+//         int i = 0, j = 0, k = 0;
+
+//         while (i < m && j < n) {
+//             if (nums1[i] <= nums2[j]) {
+//                 ans[k++] = nums1[i++];
+//             } else {
+//                 ans[k++] = nums2[j++];
+//             }
+//         }
+
+//         while (i < m) {
+//             ans[k++] = nums1[i++];
+//         }
+
+//         while (j < n) {
+//             ans[k++] = nums2[j++];
+//         }
+
+//         int len = ans.length;
+//         if (len % 2 == 0) {
+//             int mid = len / 2;
+//             return (ans[mid - 1] + ans[mid]) / 2.0;
+//         } else {
+//             return ans[len / 2];
+//         }
+//     }
+//}
+class Solution {
+    public double findMedianSortedArrays(int[] nums1, int[] nums2) {
+        // हमेशा छोटे array पर binary search लगाएं
+        if (nums1.length > nums2.length) {
+            return findMedianSortedArrays(nums2, nums1);
+        }
+
+        int m = nums1.length;
+        int n = nums2.length;
+        int low = 0, high = m;
+
+        while (low <= high) {
+            int cut1 = (low + high) / 2;
+            int cut2 = (m + n + 1) / 2 - cut1;
+
+            int left1 = (cut1 == 0) ? Integer.MIN_VALUE : nums1[cut1 - 1];
+            int left2 = (cut2 == 0) ? Integer.MIN_VALUE : nums2[cut2 - 1];
+
+            int right1 = (cut1 == m) ? Integer.MAX_VALUE : nums1[cut1];
+            int right2 = (cut2 == n) ? Integer.MAX_VALUE : nums2[cut2];
+
+            // सही partition मिलने पर median निकालें
+            if (left1 <= right2 && left2 <= right1) {
+                if ((m + n) % 2 == 0) {
+                    return (Math.max(left1, left2) + Math.min(right1, right2)) / 2.0;
+                } else {
+                    return Math.max(left1, left2);
+                }
+            } else if (left1 > right2) {
+                high = cut1 - 1;
+            } else {
+                low = cut1 + 1;
+            }
+        }
+        return 0.0;
+    }
+}
+
