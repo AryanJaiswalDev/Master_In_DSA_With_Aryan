@@ -142,7 +142,7 @@ Graphs
    ↓
 Dynamic Programming
 🏅 Milestones
-🟢 150+ LeetCode Problems
+🟢 250+ LeetCode Problems
 🟢 150+ GeeksforGeeks Problems
 🏆 LeetCode 100 Days Badge — 2026
 🏆 Hackathon Finalist — 2×
