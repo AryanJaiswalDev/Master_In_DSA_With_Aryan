@@ -1,0 +1,27 @@
+1. chance banalo ki kitna chance hai ya pe 1 chance hi hai 
+2. jab tak chance 0 nhi hojata length maintain karo
+
+
+class Solution {
+    public int longestSubarray(int[] nums) {
+
+        int i = 0;
+        int chance = 1;
+        int length = 0;
+        for (int j = 0; j < nums.length; j++) {
+            if (nums[j] == 0) {
+                chance--;
+            }
+            while (chance < 0) {
+                if (nums[i] == 0) {
+                    chance++;
+                }
+                i++;
+            }
+            int currentLength = j - i ;
+            length = Math.max(length, currentLength);
+        }
+
+        return length;
+    }
+}
