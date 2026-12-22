@@ -1,0 +1,47 @@
+class Solution {
+    public List<Integer> findAnagrams(String s, String p) {
+        List<Integer> ans = new ArrayList<>();
+
+        if (s.length() < p.length()) return ans;
+
+        HashMap<Character, Integer> map = new HashMap<>();
+
+        for (char ch : p.toCharArray()) {
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+
+        int i = 0;
+
+        for (int j = 0; j < s.length(); j++) {
+            char ch = s.charAt(j);
+
+            if (map.containsKey(ch)) {
+                map.put(ch, map.get(ch) - 1);
+            }
+
+            if (j - i + 1 > p.length()) {
+                char removed = s.charAt(i);
+
+                if (map.containsKey(removed)) {
+                    map.put(removed, map.get(removed) + 1);
+                }
+                i++;
+            }
+
+            if (j - i + 1 == p.length()) {
+                boolean valid = true;
+
+                for (int freq : map.values()) {
+                    if (freq != 0) {
+                        valid = false;
+                        break;
+                    }
+                }
+
+                if (valid) ans.add(i);
+            }
+        }
+
+        return ans;
+    }
+}
