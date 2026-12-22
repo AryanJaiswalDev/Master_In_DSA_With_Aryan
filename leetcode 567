@@ -1,0 +1,49 @@
+1. s1 ki character frequencies HashMap mein store karo.
+2. s2 par fixed-size Sliding Window chalao, window size s1.length() rakho.
+3. Current window ke characters ki frequency maintain karo.
+4. Ek character map mein nahi mila toh break mat karo. Window slide karo.
+5. Jab window size s1.length() ho, frequencies compare karo.
+6. Match milne par true return karo; otherwise end mein false.
+
+
+class Solution {
+    public boolean checkInclusion(String s1, String s2) {
+
+        HashMap<Character, Integer> map = new HashMap<>();
+        boolean valid=false;
+
+        for (char ch : s1.toCharArray()) {
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+        int i=0;
+        for(int j=0;j<s2.length();j++){
+            char ch=s2.charAt(j);
+            if (map.containsKey(ch)) {
+                map.put(ch, map.get(ch) - 1);
+            }
+             if (j - i + 1 > s1.length()) {
+                char removed = s2.charAt(i);
+
+                if (map.containsKey(removed)) {
+                    map.put(removed, map.get(removed) + 1);
+                }
+                i++;
+            }
+           
+             if (j - i + 1 == s1.length()) {
+                 valid = true;
+
+                for (int freq : map.values()) {
+                    if (freq != 0) {
+                        valid = false;
+                        break;
+                    }
+                }
+                if(valid)return true;
+
+
+        }
+        
+    }
+    return valid;
+}}
