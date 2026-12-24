@@ -1,0 +1,90 @@
+LC 76 — Minimum Window Substring Algorithm
+Approach: Sliding Window + HashMap
+1. Create a HashMap and store the frequency of every character of string t.
+2. Initialize the following variables:
+   - i = 0 — Left pointer.
+   - matched = 0 — Number of required characters matched.
+   - window = Integer.MAX_VALUE — Minimum window length.
+   - start = 0 — Starting index of the minimum window.
+3. Traverse string s using the right pointer j.
+4. If s.charAt(j) is present in the HashMap:
+   - If its frequency is greater than 0, increment matched.
+   - Decrement its frequency in the HashMap.
+5. If matched == t.length(), the current window is valid.
+6. While the window is valid:
+   - Compare j - i + 1 with window.
+   - If the current window is smaller, update window and start.
+   - Check whether the left character s.charAt(i) is present in the HashMap.
+   - If present, increment its frequency.
+   - If its updated frequency becomes greater than 0, decrement matched.
+   - Increment i to shrink the window.
+7. Continue until the right pointer reaches the end of s.
+8. If window is still Integer.MAX_VALUE, return an empty string.
+9. Otherwise, return s.substring(start, start + window).
+Time and space complexity
+- Time Complexity: O(n + m)
+- Space Complexity: O(m)
+Where n is the length of s and m is the length of t.
+Pattern to remember
+- matched < t.length() → Expand the window.
+- matched == t.length() → Shrink the window.
+- Required character becomes missing → Decrement matched and expand again.
+
+
+class Solution {
+    public String minWindow(String s, String t) {
+
+        if (s.length() < t.length() || t.length() == 0)
+            return "";
+
+        HashMap<Character, Integer> map = new HashMap<>();
+
+        for (char ch : t.toCharArray()) {
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+
+        int i = 0;
+        int matched = 0;
+        int window = Integer.MAX_VALUE;
+        int start = 0;
+
+        for (int j = 0; j < s.length(); j++) {
+
+            char ch = s.charAt(j);
+
+            // Expand the window
+            if (map.containsKey(ch)) {
+                if (map.get(ch) > 0) {
+                    matched++;
+                }
+                map.put(ch, map.get(ch) - 1);
+            }
+
+            // Shrink the window
+            while (matched == t.length()) {
+
+                if (j - i + 1 < window) {
+                    window = j - i + 1;
+                    start = i;
+                }
+
+                char removed = s.charAt(i);
+
+                if (map.containsKey(removed)) {
+                    map.put(removed, map.get(removed) + 1);
+
+                    if (map.get(removed) > 0) {
+                        matched--;
+                    }
+                }
+
+                i++;
+            }
+        }
+
+        if (window == Integer.MAX_VALUE)
+            return "";
+
+        return s.substring(start, start + window);
+    }
+}
