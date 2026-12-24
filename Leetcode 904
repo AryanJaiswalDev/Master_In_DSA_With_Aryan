@@ -1,0 +1,40 @@
+Approach: Sliding Window + HashMap
+Algorithm
+1. Create a HashMap to store the frequency of each fruit in the current window.
+2. Initialize:
+   - i = 0 — Right pointer (for loop).
+   - j = 0 — Left pointer.
+   - window = 0 — Maximum valid window length.
+3. Traverse the fruits array using pointer i.
+4. Add the current fruit fruits[i] to the HashMap or increase its frequency if already present.
+5. If map.size() > 2, the window is invalid because it contains more than two distinct fruit types.
+6. Shrink the window using while (map.size() > 2):
+   - Decrease the frequency of fruits[j].
+   - If its frequency becomes 0, remove that fruit from the HashMap.
+   - Increment j.
+7. Once the window is valid, calculate its length using i - j + 1.
+8. Update the maximum window length:
+
+class Solution {
+    public int totalFruit(int[] fruits) {
+       HashMap<Integer,Integer>map=new HashMap<>();
+       int window=Integer.MIN_VALUE;
+       int j=0;
+       for(int i=0;i<fruits.length;i++){
+        map.put(fruits[i],map.getOrDefault(fruits[i],0)+1);
+        while(map.size()>2){
+            if(j<fruits.length){
+            int freq=map.get(fruits[j]);
+            map.put(fruits[j],freq-1);
+            if(freq-1==0){
+                map.remove(fruits[j]);
+            }
+            
+        }
+        j++;
+        }
+        window=Math.max(window,i-j+1);
+       }
+       return window;
+    }
+}
