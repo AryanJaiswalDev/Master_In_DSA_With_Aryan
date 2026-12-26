@@ -1,0 +1,103 @@
+Algorithm
+1. Create a HashMap to store the frequency of elements in the current window.
+2. Initialize:
+   - i = 0 — Left pointer.
+   - j — Right pointer.
+   - count = 0 — Total valid subarrays.
+   - prefix = 0 — Number of duplicate elements removed from the left without reducing distinct count.
+3. Traverse the array using j and add nums[j] to the HashMap.
+4. If map.size() > k, shrink the window using a while loop:
+   - Decrease the frequency of nums[i].
+   - If its frequency becomes 0, remove the key from the map.
+   - Increment i.
+   - Reset prefix = 0.
+5. While map.size() == k and map.get(nums[i]) > 1:
+   - Decrease the frequency of nums[i].
+   - Increment i.
+   - Increment prefix.
+6. If map.size() == k, add all valid subarrays ending at j:
+   count += prefix + 1;
+7. Repeat until the right pointer reaches the end of the array.
+8. Return count.
+Complexity analysis
+- Time Complexity: O(n) — Both pointers move forward at most n times.
+- Space Complexity: O(k) — The HashMap stores at most k + 1 distinct elements temporarily.
+Key logic to remember
+- map.size() > k → Shrink and reset prefix.
+- map.size() == k and left frequency > 1 → Remove duplicates and increase prefix.
+- map.size() == k → count += prefix + 1.
+- map.size() < k → Continue expanding.
+
+
+
+
+class Solution {
+    public int subarraysWithKDistinct(int[] nums, int k) {
+
+        HashMap<Integer, Integer> map = new HashMap<>();
+
+        int i = 0;
+        int count = 0;
+        int prefix = 0;
+
+        for (int j = 0; j < nums.length; j++) {
+
+            map.put(nums[j], map.getOrDefault(nums[j], 0) + 1);
+
+            // Distinct elements are greater than k
+            while (map.size() > k) {
+
+                map.put(nums[i], map.get(nums[i]) - 1);
+
+                if (map.get(nums[i]) == 0) {
+                    map.remove(nums[i]);
+                }
+
+                i++;
+                prefix = 0;
+            }
+
+            // Remove unnecessary duplicates from the left
+            while (map.size() == k && map.get(nums[i]) > 1) {
+
+                map.put(nums[i], map.get(nums[i]) - 1);
+
+                i++;
+                prefix++;
+            }
+
+            // Count all valid subarrays ending at j
+            if (map.size() == k) {
+                count += prefix + 1;
+            }
+        }
+
+        return count;
+    }
+}
+
+// class Solution {
+//     public int subarraysWithKDistinct(int[] nums, int k) {
+//     HashMap<Integer, Integer> map = new HashMap<>();
+
+//         int count = 0;
+
+//         for(int i = 0; i < nums.length; i++) {
+//             HashMap<Integer, Integer> map = new HashMap<>();
+
+//             for(int j = i; j < nums.length; j++) {
+//                 map.put(nums[j], map.getOrDefault(nums[j], 0) + 1);
+
+//                 if(map.size() == k) {
+//                     count++;
+//                 }
+
+//                 if(map.size() > k) {
+//                     break;
+//                 }
+//             }
+//         }
+
+//         return count;
+//     }
+// }
