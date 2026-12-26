@@ -1,0 +1,46 @@
+Algorithm (Point-wise)
+1. Initialize three variables:
+   - i = 0 — Left pointer.
+   - cost = 0 — Total cost of the current window.
+   - maxLength = 0 — Maximum valid window length.
+2. Traverse string s using the right pointer j.
+3. Calculate the conversion cost of the corresponding characters:
+   int diff = Math.abs(s.charAt(j) - t.charAt(j));
+4. Add diff to the current window cost.
+   cost += diff;
+5. While cost > maxCost, shrink the window:
+   - Subtract the conversion cost of the characters at index i.
+   - Increment i.
+6. Once the window becomes valid, calculate its length using j - i + 1.
+7. Update the maximum window length:
+   maxLength = Math.max(maxLength, j - i + 1);
+8. Repeat until the entire string is traversed.
+9. Return maxLength.
+Complexity analysis
+- Time Complexity: O(n) — Both pointers move at most n times.
+- Space Complexity: O(1) — Only a few variables are used.
+Pattern to remember
+- cost <= maxCost → Valid window.
+- cost > maxCost → Shrink window.
+- After shrinking → Update maximum length
+
+
+class Solution {
+    public int equalSubstring(String s, String t, int maxCost) {
+        int i = 0;
+        int cost = 0;
+        int maxlength=0;
+        for (int j = 0; j < s.length(); j++) {
+            char ch1 = s.charAt(j);
+            char ch2 = t.charAt(j);
+            int diff = Math.abs(ch1 - ch2);
+            cost += diff;
+            while (cost > maxCost) {
+                cost -= Math.abs(s.charAt(i) - t.charAt(i));
+                i++;
+            }
+            maxlength=Math.max(maxlength,j-i+1);
+        }
+        return maxlength;
+    }
+}
