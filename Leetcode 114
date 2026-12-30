@@ -1,9 +1,34 @@
+
+//predecesor method 
+1. find the ip of root and connect it with root.right 
+2. till the current node !=null 
+
+class Solution {
+    public void flatten(TreeNode root) {
+        TreeNode curr = root;
+        while (curr != null) {
+            if (curr.left == null) {
+                curr = curr.right;
+            } else {
+                //find ip
+                TreeNode ip = curr.left;
+                while (ip.right != null && ip.right != curr)
+                    ip = ip.right;
+                ip.right = curr.right;
+                curr.right = curr.left;
+                curr.left = null;
+
+            }
+        }
+
+    }
+}
+
+
 1. make a arraylist or array 
 2. call the pre order and add the node in the list 
 3. run a loop and make nodes 
 4. shift the node.left==null and attach it to right child 
-
-
 class Solution {
     // private void preorder(TreeNode root, ArrayList<TreeNode> nodelist) {
     //     if (root == null) return;
