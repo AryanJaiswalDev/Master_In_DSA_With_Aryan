@@ -1,0 +1,31 @@
+1. max range find karo uspe binary search lagao ki kitne minimum k me baat banjayega 
+
+
+class Solution {
+    private boolean canEat(int[] piles, int h, int k) {
+    long hours = 0;
+
+    for (int pile : piles) {
+        hours += (pile + k - 1) / k;
+    }
+
+    return hours <= h;
+}
+    public int minEatingSpeed(int[] piles, int h) {
+        int max=Integer.MIN_VALUE;
+        for(int pile:piles){
+            max=Math.max(max,pile);
+        }
+        int l=1;
+        int high=max;
+        int k=0;
+        while(l<high){
+            k=l+(high-l)/2;
+            boolean ans=canEat(piles,h,k);
+            if(ans)high=k;
+            else l=k+1;
+        }
+        return l;
+        
+    }
+}
